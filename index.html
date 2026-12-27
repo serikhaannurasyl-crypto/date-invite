@@ -1297,6 +1297,22 @@
 
       function confirmDate() {
         datePlan.contact = contactInput.value.trim();
+        const data = buildSummaryData();
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            access_key: "4573705c-8746-433b-b0dc-252a9e68e6d8",
+            subject: "New Date Invite Response! 💖",
+            movie: data.movie,
+            when: data.when,
+            where: data.where,
+            contact: data.contact
+          })
+        }).catch(() => {});
         goToScreen(6);
       }
 
