@@ -1,1609 +1,934 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffe0ec" />
-  <title>Will you go out with me? 🥺</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b132b" />
+  <title>Для Амины — С наступающим!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-1: #ffe0ec;
-      --bg-2: #fff1e6;
-      --bg-3: #ffd6e8;
-      --bg-4: #ffe8d6;
-      --card-bg: rgba(255, 255, 255, 0.8);
-      --card-border: rgba(255, 255, 255, 0.94);
-      --input-bg: rgba(255, 255, 255, 0.92);
-      --input-border: rgba(255, 92, 138, 0.22);
-      --text-main: #3d2c35;
-      --text-soft: #755866;
-      --text-muted: #9e818f;
-      --accent: #ff5c8a;
-      --accent-hover: #ff3e75;
-      --accent-soft: #ffedf2;
-      --shadow-card: 0 20px 50px rgba(255, 92, 138, 0.16), 0 4px 16px rgba(61, 44, 53, 0.06);
-      --shadow-btn: 0 10px 24px rgba(255, 92, 138, 0.34);
+      --bg-deep: #0b132b;
+      --bg-mid: #162244;
+      --paper: #f6efe2;
+      --paper-dark: #e8dcc6;
+      --ink: #24211e;
+      --ink-muted: #5f5850;
+      --accent-blue: #274c77;
+      --accent-blue-dark: #1b3656;
+      --gold: #d9b97c;
+      --gold-soft: rgba(217, 185, 124, 0.25);
+      --white: #ffffff;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.38);
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
     }
 
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      min-height: 100vh;
-      min-height: 100svh;
-      min-height: 100dvh;
-      font-family: "Nunito", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text-main);
-    }
-
-    body {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding:
-        max(18px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(24px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
-      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-4));
-      background-size: 300% 300%;
-      animation: gradientShift 14s ease infinite;
-    }
-
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Ambient floating sparkles/hearts */
-    .bg-decor {
-      position: fixed;
-      inset: 0;
+      height: 100%;
+      background: radial-gradient(circle at 50% 0%, #1c2c58 0%, var(--bg-mid) 40%, var(--bg-deep) 100%);
+      color: var(--white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
+      overscroll-behavior: none;
     }
 
-    .bg-float {
-      position: absolute;
-      bottom: -48px;
-      font-size: 1.25rem;
-      opacity: 0;
-      user-select: none;
-      -webkit-user-select: none;
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.45;
-      }
-      85% {
-        opacity: 0.35;
-      }
-      100% {
-        transform: translateY(-112dvh) rotate(24deg) scale(1.1);
-        opacity: 0;
-      }
-    }
-
-    /* Fullscreen confetti canvas */
-    #confetti-canvas {
+    /* Фоновый снегопад и звёзды */
+    #snow-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 20;
+      z-index: 0;
     }
 
-    /* Main card */
-    .stage {
+    .app {
       position: relative;
-      z-index: 5;
+      z-index: 1;
       width: 100%;
-      max-width: 460px;
-    }
-
-    .card {
-      position: relative;
-      width: 100%;
-      background: var(--card-bg);
-      border: 1.5px solid var(--card-border);
-      border-radius: 30px;
-      padding: 34px 26px 30px;
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      text-align: center;
+      height: 100dvh;
+      max-width: 440px;
+      margin: 0 auto;
       overflow: hidden;
     }
 
-    /* Subtle step dots */
-    .progress {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 20px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 92, 138, 0.22);
-      transition: width 0.35s ease, background-color 0.35s ease;
-    }
-
-    .dot.active {
-      width: 22px;
-      background: var(--accent);
-    }
-
-    .dot.done {
-      background: rgba(255, 92, 138, 0.56);
-    }
-
-    /* Screens */
+    /* Экраны */
     .screen {
-      display: none;
+      position: absolute;
+      inset: 0;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       opacity: 0;
-      transform: translateY(16px) scale(0.97);
+      pointer-events: none;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .screen.active {
-      display: block;
-      animation: screenIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
     }
 
-    .screen.leaving {
-      display: block;
-      animation: screenOut 0.24s ease forwards;
-      pointer-events: none;
+    .screen--scroll {
+      justify-content: flex-start;
+      padding-top: max(28px, env(safe-area-inset-top));
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
     }
 
-    @keyframes screenIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    /* ========== ЭКРАН 1: КОНВЕРТ ========== */
+    .envelope-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      perspective: 1100px;
     }
 
-    @keyframes screenOut {
-      from {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(-14px) scale(0.96);
-      }
-    }
-
-    /* Hero emoji areas */
-    .emoji-stage {
+    .envelope-wrapper {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 112px;
-      margin-bottom: 10px;
+      width: min(320px, 86vw);
+      height: 214px;
+      cursor: pointer;
       user-select: none;
-      -webkit-user-select: none;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .emoji-stage.compact {
-      height: 76px;
-      margin-bottom: 6px;
+    .envelope-wrapper:active {
+      transform: scale(0.985);
     }
 
-    .hero-emoji {
-      font-size: 4.5rem;
-      line-height: 1;
-      display: inline-block;
-      filter: drop-shadow(0 10px 16px rgba(255, 92, 138, 0.22));
-      animation: gentleBob 2.8s ease-in-out infinite;
-    }
-
-    .emoji-stage.compact .hero-emoji {
-      font-size: 3.4rem;
-    }
-
-    .emoji-orbit {
+    .envelope-back {
       position: absolute;
-      font-size: 1.5rem;
-      animation: twinkle 2.2s ease-in-out infinite;
+      inset: 0;
+      background: linear-gradient(160deg, #eadfcd 0%, #dcd0b8 100%);
+      border-radius: 10px;
+      box-shadow: var(--shadow-soft), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+      overflow: hidden;
     }
 
-    .emoji-orbit.left {
-      left: calc(50% - 76px);
-      top: 18px;
-      animation-delay: 0.2s;
-    }
-
-    .emoji-orbit.right {
-      right: calc(50% - 76px);
-      bottom: 18px;
-      animation-delay: 0.9s;
-    }
-
-    .emoji-orbit.top {
-      left: calc(50% + 40px);
-      top: 6px;
-      font-size: 1.25rem;
-      animation-delay: 1.3s;
-    }
-
-    .emoji-celebrate {
+    /* Внутреннее письмо (слегка приподнимается при открытии) */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 14px;
+      bottom: 14px;
+      background: var(--paper);
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      height: 110px;
-      margin-bottom: 10px;
-      user-select: none;
-      -webkit-user-select: none;
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      color: var(--ink-muted);
     }
 
-    .emoji-celebrate span {
-      display: inline-block;
-      font-size: 3rem;
-      animation: partyPop 1.15s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
-    }
-
-    .emoji-celebrate .main-party {
-      font-size: 4.4rem;
-      animation-delay: 0.12s;
-    }
-
-    .emoji-celebrate span:first-child { animation-delay: 0s; }
-    .emoji-celebrate span:last-child { animation-delay: 0.26s; }
-
-    @keyframes gentleBob {
-      0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-10px) rotate(3deg); }
-    }
-
-    @keyframes twinkle {
-      0%, 100% { transform: scale(0.85) translateY(0); opacity: 0.7; }
-      50% { transform: scale(1.2) translateY(-6px); opacity: 1; }
-    }
-
-    @keyframes partyPop {
-      0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
-      50% { transform: translateY(-12px) rotate(6deg) scale(1.1); }
-    }
-
-    /* Typography */
-    h1 {
-      font-family: "Poppins", "Nunito", sans-serif;
-      font-size: clamp(1.48rem, 5.4vw, 1.9rem);
-      font-weight: 700;
-      line-height: 1.25;
-      margin: 0 0 8px;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      margin: 0 0 22px;
-      line-height: 1.45;
-    }
-
-    /* Buttons */
-    .btn-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 22px;
-      min-height: 64px;
-    }
-
-    .btn {
-      appearance: none;
-      -webkit-appearance: none;
-      font-family: "Poppins", "Nunito", sans-serif;
-      font-weight: 600;
-      font-size: 1.02rem;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 30px;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  box-shadow 0.25s ease,
-                  background-color 0.25s ease,
-                  padding 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  font-size 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .btn-yes {
-      background: linear-gradient(135deg, #ff5c8a, #ff7aa2);
-      color: #ffffff;
-      box-shadow: var(--shadow-btn);
-      max-width: 100%;
-      line-height: 1.2;
-    }
-
-    .btn-yes:hover {
-      background: linear-gradient(135deg, #ff477a, #ff6896);
-      box-shadow: 0 14px 28px rgba(255, 71, 122, 0.42);
-    }
-
-    .btn-yes:active {
-      transform: scale(0.96);
-    }
-
-    .btn-no {
-      background: #ffffff;
-      color: var(--text-soft);
-      border: 1.5px solid rgba(117, 88, 102, 0.22);
-      box-shadow: 0 6px 16px rgba(61, 44, 53, 0.08);
-      white-space: nowrap;
-      z-index: 30;
-    }
-
-    .btn-no.dodging {
-      position: fixed;
-      margin: 0;
-      transition: left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                  top 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.2s ease,
-                  opacity 0.25s ease;
-    }
-
-    .btn-no.hidden {
-      opacity: 0;
+    /* Боковые и нижний клапаны */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
       pointer-events: none;
     }
 
-    .no-placeholder {
-      display: none;
-      visibility: hidden;
-      pointer-events: none;
+    .envelope-pocket::before,
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
     }
 
-    .btn-next {
-      background: linear-gradient(135deg, #ff5c8a, #ff85a1);
-      color: #ffffff;
-      box-shadow: var(--shadow-btn);
-      padding: 14px 36px;
-      font-size: 1.03rem;
-      min-height: 50px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+    .envelope-pocket::before {
+      background: #efe5d5;
+      clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
     }
 
-    .btn-next.full {
-      width: 100%;
-      margin-top: 8px;
+    .envelope-pocket::after {
+      background: linear-gradient(180deg, #f4ecdd 0%, #e4d7c1 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
     }
 
-    .btn-next:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(135deg, #ff477a, #ff6d91);
-      box-shadow: 0 14px 28px rgba(255, 92, 138, 0.42);
-    }
-
-    .btn-next:active {
-      transform: translateY(0) scale(0.97);
-    }
-
-    /* Screen 3: Movie 2x2 Grid */
-    .movie-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .movie-card {
-      appearance: none;
-      -webkit-appearance: none;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid rgba(255, 92, 138, 0.14);
-      border-radius: 22px;
-      padding: 20px 12px;
-      min-width: 0;
-      min-height: 126px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      color: var(--text-main);
-      touch-action: manipulation;
-      box-shadow: 0 8px 20px rgba(61, 44, 53, 0.06);
-      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  border-color 0.22s ease,
-                  background-color 0.22s ease,
-                  box-shadow 0.22s ease;
-      font-family: "Poppins", "Nunito", sans-serif;
-    }
-
-    .movie-card:hover {
-      transform: translateY(-4px) scale(1.02);
-      border-color: rgba(255, 92, 138, 0.52);
-      background: #ffffff;
-      box-shadow: 0 14px 26px rgba(255, 92, 138, 0.18);
-    }
-
-    .movie-card:active,
-    .movie-card.selected {
-      transform: scale(0.97);
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 10px 24px rgba(255, 92, 138, 0.24);
-    }
-
-    .movie-emoji {
-      font-size: 2.5rem;
-      line-height: 1;
-      transition: transform 0.24s ease;
-    }
-
-    .movie-card:hover .movie-emoji {
-      transform: scale(1.15) rotate(-4deg);
-    }
-
-    .movie-title {
-      font-size: 0.96rem;
-      font-weight: 600;
-      line-height: 1.25;
+    .envelope-name {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      z-index: 3;
       text-align: center;
-      overflow-wrap: break-word;
+      font-family: 'Caveat', cursive;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      pointer-events: none;
     }
 
-    /* Screens 4 & 5: Cute form inputs */
-    .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      text-align: left;
-      margin-top: 14px;
+    /* Верхний клапан */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #f8f2e6 0%, #e8dbc5 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+      z-index: 4;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.14));
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .field-label {
-      font-family: "Poppins", "Nunito", sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      padding-left: 4px;
+    /* Синяя восковая печать */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 64px;
+      height: 64px;
+      margin-left: -32px;
+      margin-top: -26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #4776ad 0%, var(--accent-blue) 58%, var(--accent-blue-dark) 100%);
+      box-shadow:
+        0 8px 18px rgba(10, 18, 38, 0.42),
+        0 0 0 4px rgba(39, 76, 119, 0.35),
+        inset 0 2px 5px rgba(255, 255, 255, 0.3),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      z-index: 5;
+      color: #f3e8d2;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .field-hint {
-      font-weight: 500;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+    .envelope-wrapper.opening .wax-seal {
+      opacity: 0;
+      transform: scale(1.35) rotate(-14deg);
     }
 
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 2px;
+    .envelope-wrapper.opening .envelope-flap {
+      transform: rotateX(176deg);
+      z-index: 0;
     }
 
-    .chip {
-      appearance: none;
-      -webkit-appearance: none;
-      flex: 1 1 auto;
-      min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 92, 138, 0.22);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text-soft);
-      font-family: "Nunito", "Poppins", sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    .envelope-wrapper.opening .envelope-letter-peek {
+      transform: translateY(-48px);
     }
 
-    .chip:hover {
-      border-color: rgba(255, 92, 138, 0.55);
-      color: var(--accent);
-      background: #ffffff;
+    .envelope-hint {
+      margin-top: 26px;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(246, 239, 226, 0.82);
+      transition: opacity 0.3s ease;
     }
 
-    .chip:active {
-      transform: scale(0.96);
+    /* ========== ЭКРАН 2: ПИСЬМО И ФОТО ========== */
+    .paper-card {
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 31px,
+          rgba(130, 110, 82, 0.06) 31px,
+          rgba(130, 110, 82, 0.06) 32px
+        ),
+        var(--paper);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 28px 22px 26px;
+      box-shadow: var(--shadow-soft), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      position: relative;
     }
 
-    .chip.selected {
-      background: linear-gradient(135deg, #ff5c8a, #ff85a1);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(255, 92, 138, 0.28);
+    .letter-greeting {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin: 0 0 6px;
     }
 
-    /* font-size: 16px prevents automatic zoom on iPhone/Safari */
-    .cute-input {
-      appearance: none;
-      -webkit-appearance: none;
+    .letter-title {
+      font-family: 'Caveat', cursive;
+      font-size: 40px;
+      line-height: 1;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      line-height: 1.32;
+      color: #2f2a24;
+      margin: 0;
+    }
+
+    /* Полароиды */
+    .polaroid-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+      margin: 22px 0 24px;
+    }
+
+    .polaroid {
+      background: #fdfbf7;
+      padding: 8px 8px 24px;
+      border-radius: 4px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+      color: var(--ink);
+      text-align: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid--left {
+      transform: rotate(-3.5deg);
+    }
+
+    .polaroid--right {
+      transform: rotate(3.2deg) translateY(8px);
+    }
+
+    .polaroid img {
       display: block;
       width: 100%;
-      min-width: 0;
-      min-height: 48px;
-      padding: 11px 16px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 2px;
+      background: #dcd4c6;
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      line-height: 1.1;
+      color: #2d2823;
+    }
+
+    .polaroid--single {
+      width: min(290px, 82vw);
+      padding: 12px 12px 34px;
+      transform: rotate(-1.5deg);
+      margin: 20px auto 26px;
+    }
+
+    .polaroid--single img {
+      aspect-ratio: 4 / 4.4;
+    }
+
+    /* ========== ЭКРАН 3: ФИЛЬМ, ДАТА И ВРЕМЯ ========== */
+    .movie-banner {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(217, 185, 124, 0.2) 0%, rgba(217, 185, 124, 0.08) 100%);
+      border: 1px solid var(--gold-soft);
       border-radius: 16px;
-      border: 1.5px solid var(--input-border);
-      background: var(--input-bg);
-      color: var(--text-main);
-      font-family: "Nunito", "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.35;
-      box-shadow: inset 0 1px 2px rgba(61, 44, 53, 0.04);
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
-    }
-
-    .cute-input::placeholder {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .cute-input:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.14);
-    }
-
-    /* Consistent date/time styling in iOS Safari */
-    .cute-input[type="date"],
-    .cute-input[type="time"] {
-      text-align: left;
-      padding-right: 12px;
-    }
-
-    .cute-input[type="date"]::-webkit-date-and-time-value,
-    .cute-input[type="time"]::-webkit-date-and-time-value {
-      text-align: left;
-      min-height: 1.35em;
-    }
-
-    .cute-input[type="date"]::-webkit-calendar-picker-indicator,
-    .cute-input[type="time"]::-webkit-calendar-picker-indicator {
-      opacity: 0.65;
-      cursor: pointer;
-    }
-
-    .optional-note {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      padding: 18px 20px;
       text-align: center;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
-    /* Screen 6: Final Date Card & Summary */
+    .movie-banner-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--paper);
+      margin: 0 0 4px;
+    }
+
+    .movie-banner-sub {
+      font-size: 14px;
+      color: var(--gold);
+      margin: 0;
+    }
+
+    .pickers-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px 14px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .pickers-labels {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(246, 239, 226, 0.65);
+      margin-bottom: 8px;
+    }
+
+    .wheels-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+      height: 180px;
+      overflow: hidden;
+    }
+
+    /* Подсветка выбранной строки */
+    .wheel-highlight {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 44px;
+      transform: translateY(-50%);
+      background: rgba(246, 239, 226, 0.13);
+      border-top: 1px solid rgba(217, 185, 124, 0.45);
+      border-bottom: 1px solid rgba(217, 185, 124, 0.45);
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wheel {
+      height: 180px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 68px 0;
+      position: relative;
+      z-index: 2;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%);
+    }
+
+    .wheel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wheel-item {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
+      font-size: 18px;
+      font-weight: 500;
+      color: rgba(246, 239, 226, 0.48);
+      transition: color 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .wheel-item.selected {
+      color: var(--paper);
+      font-weight: 600;
+      transform: scale(1.06);
+    }
+
+    /* ========== ЭКРАН 4: ФИНАЛ ========== */
     .final-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 7px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #ffe3ec, #fff0e4);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      background: rgba(246, 239, 226, 0.12);
+      border: 1px solid var(--gold-soft);
+      color: var(--paper);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
-    .summary-card {
-      margin: 14px 0 16px;
-      padding: 16px 18px;
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(255, 240, 246, 0.92), rgba(255, 246, 238, 0.92));
-      border: 1.5px dashed rgba(255, 92, 138, 0.38);
-      text-align: left;
+    /* ========== КНОПКИ ========== */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.975);
+    }
+
+    .btn-primary {
+      background: var(--paper);
+      color: var(--bg-deep);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-stack {
       display: flex;
       flex-direction: column;
-      gap: 11px;
-    }
-
-    .summary-row {
-      display: grid;
-      grid-template-columns: 82px minmax(0, 1fr);
-      align-items: start;
       gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 92, 138, 0.14);
+      width: 100%;
     }
 
-    .summary-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
+    /* Тост-уведомление */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(246, 239, 226, 0.96);
+      color: var(--bg-deep);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 20;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
     }
 
-    .summary-key {
-      font-family: "Poppins", "Nunito", sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      line-height: 1.45;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .summary-val {
-      font-family: "Poppins", "Nunito", sans-serif;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .stickers {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin: 8px 0 14px;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .sticker {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 8px 18px rgba(255, 92, 138, 0.14);
-      font-size: 1.6rem;
-      animation: stickerBounce 1.3s cubic-bezier(0.36, 0, 0.66, -0.56) infinite alternate;
-    }
-
-    .sticker:nth-child(1) { animation-delay: 0s; }
-    .sticker:nth-child(2) { animation-delay: 0.14s; }
-    .sticker:nth-child(3) { animation-delay: 0.28s; }
-    .sticker:nth-child(4) { animation-delay: 0.42s; }
-
-    @keyframes stickerBounce {
-      0% { transform: translateY(0) scale(1) rotate(-4deg); }
-      100% { transform: translateY(-9px) scale(1.08) rotate(4deg); }
-    }
-
-    .final-note {
-      margin: 0 0 14px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text-soft);
-      line-height: 1.4;
-    }
-
-    .btn-copy {
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--accent);
-      border: 1.5px solid rgba(255, 92, 138, 0.3);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 10px 20px;
-      min-height: 40px;
-      box-shadow: 0 6px 16px rgba(255, 92, 138, 0.12);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-copy:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .btn-copy:active {
-      transform: scale(0.96);
-    }
-
-    .btn-copy.copied {
-      background: linear-gradient(135deg, #ff5c8a, #ff85a1);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 8px 20px rgba(255, 92, 138, 0.28);
-    }
-
-    /* Mobile fine-tuning */
-    @media (max-width: 400px) {
-      .card {
-        padding: 28px 18px 24px;
-        border-radius: 26px;
-      }
-
-      .hero-emoji {
-        font-size: 4rem;
-      }
-
-      .movie-grid {
-        gap: 10px;
-      }
-
-      .movie-card {
-        padding: 16px 10px;
-        min-height: 118px;
-      }
-
-      .movie-title {
-        font-size: 0.9rem;
-      }
-
-      .summary-card {
-        padding: 14px 14px;
-      }
-
-      .summary-row {
-        grid-template-columns: 74px minmax(0, 1fr);
-        gap: 8px;
-      }
-
-      .sticker {
-        width: 42px;
-        height: 42px;
-        font-size: 1.45rem;
-      }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="bg-decor" aria-hidden="true" id="bg-decor"></div>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <main class="stage">
-    <section class="card" aria-live="polite">
-      <div class="progress" aria-hidden="true">
-        <span class="dot active" data-dot="1"></span>
-        <span class="dot" data-dot="2"></span>
-        <span class="dot" data-dot="3"></span>
-        <span class="dot" data-dot="4"></span>
-        <span class="dot" data-dot="5"></span>
-        <span class="dot" data-dot="6"></span>
+  <main class="app">
+    <!-- ЭКРАН 1: КОНВЕРТ -->
+    <section class="screen active" id="screen-1">
+      <div class="envelope-scene">
+        <div class="envelope-wrapper" id="envelope" role="button" tabindex="0" aria-label="Открыть конверт">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-peek" id="env-peek"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-name" id="env-name"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" id="env-seal"></div>
+        </div>
+        <div class="envelope-hint" id="env-hint"></div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 2: ПИСЬМО С ФОТО -->
+    <section class="screen screen--scroll" id="screen-2">
+      <article class="paper-card">
+        <p class="letter-greeting" id="letter-greeting"></p>
+        <h1 class="letter-title" id="letter-title"></h1>
+        <p class="letter-body" id="letter-body"></p>
+      </article>
+
+      <div class="polaroid-row">
+        <figure class="polaroid polaroid--left" style="margin:0;">
+          <img id="photo-call" alt="вечерние созвоны" />
+          <figcaption class="polaroid-caption" id="caption-call"></figcaption>
+        </figure>
+        <figure class="polaroid polaroid--right" style="margin:0;">
+          <img id="photo-bears" alt="наш вайб" />
+          <figcaption class="polaroid-caption" id="caption-bears"></figcaption>
+        </figure>
       </div>
 
-      <!-- Screen 1 -->
-      <div class="screen active" id="screen-1">
-        <div class="emoji-stage" aria-hidden="true">
-          <span class="emoji-orbit left">💕</span>
-          <span class="hero-emoji">🥺</span>
-          <span class="emoji-orbit top">✨</span>
-          <span class="emoji-orbit right">💌</span>
-        </div>
-        <h1>Will you go out with me? 🥺</h1>
-        <p class="subtitle">I promise good vibes, laughs, and snacks.</p>
-        <div class="btn-row" id="choice-row">
-          <button type="button" class="btn btn-yes" id="yes-btn">Yes</button>
-          <button type="button" class="btn btn-no" id="no-btn">No</button>
-        </div>
+      <button class="btn btn-primary" id="btn-to-picker"></button>
+    </section>
+
+    <!-- ЭКРАН 3: ФИЛЬМ, ДАТА И ВРЕМЯ -->
+    <section class="screen" id="screen-3">
+      <div class="movie-banner">
+        <h2 class="movie-banner-title" id="movie-title"></h2>
+        <p class="movie-banner-sub" id="movie-sub"></p>
       </div>
 
-      <!-- Screen 2 -->
-      <div class="screen" id="screen-2">
-        <div class="emoji-celebrate" aria-hidden="true">
-          <span>💖</span>
-          <span class="main-party">🥳</span>
-          <span>✨</span>
+      <div class="pickers-card">
+        <div class="pickers-labels">
+          <span>Дата</span>
+          <span>Время</span>
         </div>
-        <h1>YAAAY!! 🎉</h1>
-        <p class="subtitle">Best decision ever!</p>
-        <button type="button" class="btn btn-next" id="next-to-movies-btn">Next →</button>
-      </div>
-
-      <!-- Screen 3: Movie Choice -->
-      <div class="screen" id="screen-3">
-        <div class="emoji-stage compact" aria-hidden="true">
-          <span class="hero-emoji">🍿</span>
-        </div>
-        <h1>Will you go to the movies with me? 🍿</h1>
-        <div class="movie-grid" id="movie-grid">
-          <button type="button" class="movie-card" data-movie="Jumanji 🌴">
-            <span class="movie-emoji" aria-hidden="true">🌴</span>
-            <span class="movie-title">Jumanji</span>
-          </button>
-          <button type="button" class="movie-card" data-movie="Dune 🏜️">
-            <span class="movie-emoji" aria-hidden="true">🏜️</span>
-            <span class="movie-title">Dune</span>
-          </button>
-          <button type="button" class="movie-card" data-movie="Doomsday 🎬">
-            <span class="movie-emoji" aria-hidden="true">🎬</span>
-            <span class="movie-title">Doomsday</span>
-          </button>
-          <button type="button" class="movie-card" data-movie="Your choice! ✨">
-            <span class="movie-emoji" aria-hidden="true">✨</span>
-            <span class="movie-title">Your choice!</span>
-          </button>
+        <div class="wheels-wrap">
+          <div class="wheel-highlight"></div>
+          <div class="wheel" id="wheel-date" aria-label="Выбор даты"></div>
+          <div class="wheel" id="wheel-time" aria-label="Выбор времени"></div>
         </div>
       </div>
 
-      <!-- Screen 4: Date Details -->
-      <div class="screen" id="screen-4">
-        <div class="emoji-stage compact" aria-hidden="true">
-          <span class="hero-emoji">📅</span>
-        </div>
-        <h1>Let's plan it! 📅</h1>
-        <div class="form-stack">
-          <div class="field">
-            <span class="field-label">Day <span class="field-hint">(optional)</span></span>
-            <div class="chip-row" role="group" aria-label="Quick day options">
-              <button type="button" class="chip" data-day-chip="This weekend">This weekend</button>
-              <button type="button" class="chip" data-day-chip="Next week">Next week</button>
-            </div>
-            <input
-              type="date"
-              class="cute-input"
-              id="date-input"
-              aria-label="Choose a custom date"
-            />
-          </div>
+      <button class="btn btn-primary" id="btn-done"></button>
+    </section>
 
-          <div class="field">
-            <label class="field-label" for="time-input">Time <span class="field-hint">(optional)</span></label>
-            <input
-              type="time"
-              class="cute-input"
-              id="time-input"
-            />
-          </div>
+    <!-- ЭКРАН 4: ФИНАЛ -->
+    <section class="screen" id="screen-4">
+      <div class="final-badge" id="final-badge"></div>
 
-          <div class="field">
-            <label class="field-label" for="place-input">Place / Cinema <span class="field-hint">(optional)</span></label>
-            <input
-              type="text"
-              class="cute-input"
-              id="place-input"
-              placeholder="Any cinema you like!"
-              autocomplete="off"
-              enterkeyhint="next"
-            />
-          </div>
+      <figure class="polaroid polaroid--single" style="margin-left:auto;margin-right:auto;">
+        <img id="photo-final" alt="Фото" />
+      </figure>
 
-          <button type="button" class="btn btn-next full" id="next-to-contact-btn">Next →</button>
-          <p class="optional-note">Not sure yet? Leave anything blank and we'll decide together 💕</p>
-        </div>
-      </div>
-
-      <!-- Screen 5: Contact -->
-      <div class="screen" id="screen-5">
-        <div class="emoji-stage compact" aria-hidden="true">
-          <span class="hero-emoji">💬</span>
-        </div>
-        <h1>How can I reach you? 💬</h1>
-        <p class="subtitle" style="margin-bottom: 18px;">So I can send you the details and tickets!</p>
-        <div class="form-stack">
-          <div class="field">
-            <label class="field-label" for="contact-input">Contact</label>
-            <input
-              type="text"
-              class="cute-input"
-              id="contact-input"
-              placeholder="Your Instagram / Telegram / phone number"
-              autocomplete="off"
-              enterkeyhint="done"
-            />
-          </div>
-          <button type="button" class="btn btn-next full" id="confirm-date-btn">Confirm Date! 💖</button>
-        </div>
-      </div>
-
-      <!-- Screen 6: Final -->
-      <div class="screen" id="screen-6">
-        <span class="final-badge">Officially Confirmed ✨</span>
-        <h1>It's a date! 💖</h1>
-
-        <div class="summary-card" aria-label="Date summary">
-          <div class="summary-row">
-            <span class="summary-key">Movie</span>
-            <span class="summary-val" id="summary-movie">TBD</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">When</span>
-            <span class="summary-val" id="summary-when">TBD</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">Where</span>
-            <span class="summary-val" id="summary-where">TBD</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">Contact</span>
-            <span class="summary-val" id="summary-contact">TBD</span>
-          </div>
-        </div>
-
-        <div class="stickers" aria-hidden="true">
-          <span class="sticker">🥰</span>
-          <span class="sticker">🍿</span>
-          <span class="sticker">💖</span>
-          <span class="sticker">🎉</span>
-        </div>
-
-        <p class="final-note">Screenshot this and send it to me! 😊</p>
-        <button type="button" class="btn btn-copy" id="copy-summary-btn">Copy summary</button>
+      <div class="btn-stack">
+        <button class="btn btn-primary" id="btn-share"></button>
+        <button class="btn btn-secondary" id="btn-copy"></button>
       </div>
     </section>
   </main>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    (function () {
-      "use strict";
+    // =========================================================
+    // ЕДИНЫЙ КОНФИГ — меняй тексты, даты, время и фото здесь
+    // =========================================================
+    const CONFIG = {
+      recipientName: "Амина",
+      sealLetter: "А",
+      envelopeHint: "сломай печать",
+      envelopeOpeningText: "открываю...",
 
-      // State for the date invite
-      const datePlan = {
-        movie: "TBD",
-        dayChip: "",
-        customDate: "",
-        time: "",
-        place: "",
-        contact: ""
-      };
+      letterGreeting: "Амина, это тебе",
+      letterTitle: "С наступающим!",
+      letterBody:
+        "Тут, короче, должно было быть красивое длинное поздравление, но я не знаю, что написать. Просто скажу, что я правда рад, что мы познакомились. Спасибо тебе за то, что дружишь со мной, за наши созвоны, шутки и за то, что с тобой всегда легко. И я желаю тебе поступить в желанный универ, который ты хочешь, и удачи тебе!",
 
-      // Ambient background emojis
-      const bgDecor = document.getElementById("bg-decor");
-      const bgIcons = ["💗", "✨", "🌸", "💕", "🌷", "🤍"];
-      for (let i = 0; i < 14; i++) {
-        const el = document.createElement("span");
-        el.className = "bg-float";
-        el.textContent = bgIcons[i % bgIcons.length];
-        el.style.left = Math.random() * 96 + "%";
-        el.style.fontSize = (0.95 + Math.random() * 0.9) + "rem";
-        el.style.animationDuration = (9 + Math.random() * 10) + "s";
-        el.style.animationDelay = (-Math.random() * 16) + "s";
-        bgDecor.appendChild(el);
-      }
+      photos: {
+        call: { src: "assets/photo-call.jpg", caption: "вечерние созвоны" },
+        bears: { src: "assets/photo-bears.jpg", caption: "наш вайб" },
+        final: { src: "assets/photo-final.jpg" }
+      },
 
-      // Screen navigation
-      const screens = {
-        1: document.getElementById("screen-1"),
-        2: document.getElementById("screen-2"),
-        3: document.getElementById("screen-3"),
-        4: document.getElementById("screen-4"),
-        5: document.getElementById("screen-5"),
-        6: document.getElementById("screen-6")
-      };
-      const dots = document.querySelectorAll(".dot");
-      let currentScreen = 1;
-      let isTransitioning = false;
+      btnToPicker: "Выбрать дату и время",
+      movieBannerTitle: "Идём на «Дюну»",
+      movieBannerSub: "хочу в кино именно с тобой",
+      movieShortName: "Дюна",
 
-      function updateDots(step) {
-        dots.forEach((dot) => {
-          const n = Number(dot.dataset.dot);
-          dot.classList.toggle("active", n === step);
-          dot.classList.toggle("done", n < step);
-        });
-      }
+      dates: [
+        "30 декабря",
+        "31 декабря",
+        "1 января",
+        "2 января",
+        "3 января"
+      ],
+      times: [
+        "17:00",
+        "18:00",
+        "18:30",
+        "19:00",
+        "20:00",
+        "21:00"
+      ],
 
-      function goToScreen(nextStep) {
-        if (isTransitioning || nextStep === currentScreen) return;
-        isTransitioning = true;
+      btnDone: "Готово",
+      btnShare: "Поделиться",
+      btnCopy: "Скопировать ответ",
 
-        // Dismiss mobile keyboard smoothly if an input was focused
-        if (document.activeElement && typeof document.activeElement.blur === "function") {
-          document.activeElement.blur();
-        }
+      getBadgeText: (date, time) => `${CONFIG.movieShortName} · ${date} · ${time}`,
+      getCopyText: (date, time) => `Амина, идём на «Дюну» ${date} · ${time}! С наступающим`
+    };
 
-        const leaving = screens[currentScreen];
-        const entering = screens[nextStep];
+    // =========================================================
+    // ИНИЦИАЛИЗАЦИЯ КОНТЕНТА
+    // =========================================================
+    const $ = (id) => document.getElementById(id);
 
-        if (currentScreen === 1) {
-          hideNoButton();
-        }
+    $("env-name").textContent = CONFIG.recipientName;
+    $("env-seal").textContent = CONFIG.sealLetter;
+    $("env-hint").textContent = CONFIG.envelopeHint;
+    $("env-peek").textContent = CONFIG.letterTitle;
 
-        if (nextStep === 6) {
-          renderSummary();
-        }
+    $("letter-greeting").textContent = CONFIG.letterGreeting;
+    $("letter-title").textContent = CONFIG.letterTitle;
+    $("letter-body").textContent = CONFIG.letterBody;
 
-        leaving.classList.remove("active");
-        leaving.classList.add("leaving");
+    $("photo-call").src = CONFIG.photos.call.src;
+    $("caption-call").textContent = CONFIG.photos.call.caption;
+    $("photo-bears").src = CONFIG.photos.bears.src;
+    $("caption-bears").textContent = CONFIG.photos.bears.caption;
+    $("photo-final").src = CONFIG.photos.final.src;
 
-        setTimeout(() => {
-          leaving.classList.remove("leaving");
-          currentScreen = nextStep;
-          updateDots(nextStep);
-          entering.classList.add("active");
-          isTransitioning = false;
+    $("btn-to-picker").textContent = CONFIG.btnToPicker;
+    $("movie-title").textContent = CONFIG.movieBannerTitle;
+    $("movie-sub").textContent = CONFIG.movieBannerSub;
+    $("btn-done").textContent = CONFIG.btnDone;
+    $("btn-share").textContent = CONFIG.btnShare;
+    $("btn-copy").textContent = CONFIG.btnCopy;
 
-          window.scrollTo({ top: 0, behavior: "smooth" });
+    let selectedDate = CONFIG.dates[0];
+    let selectedTime = CONFIG.times[2] || CONFIG.times[0];
 
-          if (nextStep === 6) {
-            startConfetti();
-          }
-        }, 230);
-      }
-
-      // Screen 1: "No" button dodge & "Yes" growth
-      const yesBtn = document.getElementById("yes-btn");
-      const noBtn = document.getElementById("no-btn");
-      const noPhrases = [
-        "Are you sure?",
-        "Think again!",
-        "Please? 🥺",
-        "Nice try!",
-        "You can't click me!"
-      ];
-
-      let dodgeCount = 0;
-      let isDodging = false;
-      let lastMoveTime = 0;
-
-      function hideNoButton() {
-        noBtn.classList.add("hidden");
-        noBtn.style.display = "none";
-      }
-
-      function getSafeViewport() {
-        const vv = window.visualViewport;
-        return {
-          width: vv ? vv.width : window.innerWidth,
-          height: vv ? vv.height : window.innerHeight,
-          offsetLeft: vv ? vv.offsetLeft : 0,
-          offsetTop: vv ? vv.offsetTop : 0
-        };
-      }
-
-      function growYesButton() {
-        const maxSteps = 7;
-        const step = Math.min(dodgeCount, maxSteps);
-        const fontSize = 1.02 + step * 0.085;
-        const padY = 13 + step * 2.1;
-        const padX = 30 + step * 4.2;
-        yesBtn.style.fontSize = fontSize.toFixed(3) + "rem";
-        yesBtn.style.padding = padY.toFixed(1) + "px " + padX.toFixed(1) + "px";
-      }
-
-      function detachNoButton() {
-        if (isDodging) return;
-        const rect = noBtn.getBoundingClientRect();
-
-        const placeholder = document.createElement("span");
-        placeholder.className = "no-placeholder";
-        placeholder.style.width = rect.width + "px";
-        placeholder.style.height = rect.height + "px";
-        noBtn.parentNode.insertBefore(placeholder, noBtn);
-
-        document.body.appendChild(noBtn);
-        noBtn.classList.add("dodging");
-        noBtn.style.left = rect.left + "px";
-        noBtn.style.top = rect.top + "px";
-        isDodging = true;
-
-        void noBtn.offsetWidth;
-      }
-
-      function rectsOverlap(a, b, gap) {
-        return !(
-          a.right + gap < b.left ||
-          a.left - gap > b.right ||
-          a.bottom + gap < b.top ||
-          a.top - gap > b.bottom
-        );
-      }
-
-      function moveNoButton(event) {
-        if (currentScreen !== 1) return;
-        const now = Date.now();
-        if (event && event.type === "click") {
-          event.preventDefault();
-          event.stopPropagation();
-        }
-        if (now - lastMoveTime < 120) return;
-        lastMoveTime = now;
-
-        detachNoButton();
-
-        noBtn.textContent = noPhrases[dodgeCount % noPhrases.length];
-        dodgeCount += 1;
-        growYesButton();
-
-        const btnRect = noBtn.getBoundingClientRect();
-        const yesRect = yesBtn.getBoundingClientRect();
-        const vp = getSafeViewport();
-
-        const margin = 16;
-        const minX = vp.offsetLeft + margin;
-        const maxX = Math.max(minX, vp.offsetLeft + vp.width - btnRect.width - margin);
-        const minY = vp.offsetTop + margin;
-        const maxY = Math.max(minY, vp.offsetTop + vp.height - btnRect.height - margin);
-
-        let targetX = minX;
-        let targetY = minY;
-
-        for (let attempt = 0; attempt < 24; attempt++) {
-          const candX = minX + Math.random() * (maxX - minX);
-          const candY = minY + Math.random() * (maxY - minY);
-          const candRect = {
-            left: candX,
-            top: candY,
-            right: candX + btnRect.width,
-            bottom: candY + btnRect.height
-          };
-          const movedEnough =
-            Math.hypot(candX - btnRect.left, candY - btnRect.top) > 70;
-          if (!rectsOverlap(candRect, yesRect, 14) && (movedEnough || attempt > 15)) {
-            targetX = candX;
-            targetY = candY;
-            break;
-          }
-          targetX = candX;
-          targetY = candY;
-        }
-
-        noBtn.style.left = Math.round(targetX) + "px";
-        noBtn.style.top = Math.round(targetY) + "px";
-      }
-
-      // Desktop hover
-      noBtn.addEventListener("pointerenter", (e) => {
-        if (e.pointerType === "mouse") {
-          moveNoButton(e);
-        }
+    // Переключение экранов
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach((el) => {
+        el.classList.toggle("active", el.id === id);
       });
+    }
 
-      // Mobile tap & fallback click
-      noBtn.addEventListener("touchstart", (e) => {
-        e.preventDefault();
-        moveNoButton(e);
-      }, { passive: false });
+    // Тост-уведомление
+    let toastTimer;
+    function showToast(text) {
+      const toast = $("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
 
-      noBtn.addEventListener("pointerdown", (e) => {
-        if (e.pointerType !== "mouse") {
-          e.preventDefault();
-          moveNoButton(e);
-        }
-      });
-
-      noBtn.addEventListener("click", (e) => {
-        moveNoButton(e);
-      });
-
-      window.addEventListener("resize", () => {
-        if (isDodging && currentScreen === 1) {
-          const vp = getSafeViewport();
-          const rect = noBtn.getBoundingClientRect();
-          const margin = 16;
-          const clampedX = Math.min(
-            Math.max(rect.left, vp.offsetLeft + margin),
-            Math.max(vp.offsetLeft + margin, vp.offsetLeft + vp.width - rect.width - margin)
-          );
-          const clampedY = Math.min(
-            Math.max(rect.top, vp.offsetTop + margin),
-            Math.max(vp.offsetTop + margin, vp.offsetTop + vp.height - rect.height - margin)
-          );
-          noBtn.style.left = Math.round(clampedX) + "px";
-          noBtn.style.top = Math.round(clampedY) + "px";
-        }
-      });
-
-      // Screen 1 -> 2 -> 3
-      yesBtn.addEventListener("click", () => goToScreen(2));
-      document.getElementById("next-to-movies-btn").addEventListener("click", () => goToScreen(3));
-
-      // Screen 3: Movie selection -> 4
-      const movieCards = document.querySelectorAll(".movie-card");
-      movieCards.forEach((card) => {
-        card.addEventListener("click", () => {
-          movieCards.forEach((c) => c.classList.remove("selected"));
-          card.classList.add("selected");
-          datePlan.movie = card.getAttribute("data-movie") || "TBD";
-          setTimeout(() => goToScreen(4), 160);
-        });
-      });
-
-      // Screen 4: Date details -> 5
-      const dayChips = document.querySelectorAll("[data-day-chip]");
-      const dateInput = document.getElementById("date-input");
-      const timeInput = document.getElementById("time-input");
-      const placeInput = document.getElementById("place-input");
-
-      dayChips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const label = chip.getAttribute("data-day-chip") || "";
-          const wasSelected = chip.classList.contains("selected");
-          dayChips.forEach((c) => c.classList.remove("selected"));
-
-          if (wasSelected) {
-            datePlan.dayChip = "";
-          } else {
-            chip.classList.add("selected");
-            datePlan.dayChip = label;
-            dateInput.value = "";
-            datePlan.customDate = "";
-          }
-        });
-      });
-
-      dateInput.addEventListener("change", () => {
-        datePlan.customDate = dateInput.value;
-        if (dateInput.value) {
-          dayChips.forEach((c) => c.classList.remove("selected"));
-          datePlan.dayChip = "";
-        }
-      });
-
-      timeInput.addEventListener("change", () => {
-        datePlan.time = timeInput.value;
-      });
-
-      placeInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          saveDetailsAndContinue();
-        }
-      });
-
-      function saveDetailsAndContinue() {
-        datePlan.customDate = dateInput.value.trim();
-        datePlan.time = timeInput.value.trim();
-        datePlan.place = placeInput.value.trim();
-        goToScreen(5);
-      }
-
-      document.getElementById("next-to-contact-btn").addEventListener("click", saveDetailsAndContinue);
-
-      // Screen 5: Contact -> 6
-      const contactInput = document.getElementById("contact-input");
-
-      function confirmDate() {
-        datePlan.contact = contactInput.value.trim();
-        const data = buildSummaryData();
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            access_key: "4573705c-8746-433b-b0dc-252a9e68e6d8",
-            subject: "New Date Invite Response! 💖",
-            movie: data.movie,
-            when: data.when,
-            where: data.where,
-            contact: data.contact
-          })
-        }).catch(() => {});
-        goToScreen(6);
-      }
-
-      contactInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          confirmDate();
-        }
-      });
-
-      document.getElementById("confirm-date-btn").addEventListener("click", confirmDate);
-
-      // Formatting helpers for Screen 6 summary
-      function formatCustomDate(isoDate) {
-        const parts = isoDate.split("-");
-        if (parts.length !== 3) return isoDate;
-        const year = Number(parts[0]);
-        const month = Number(parts[1]) - 1;
-        const day = Number(parts[2]);
-        const d = new Date(year, month, day);
-        if (Number.isNaN(d.getTime())) return isoDate;
-        return d.toLocaleDateString("en-US", {
-          weekday: "short",
-          month: "short",
-          day: "numeric",
-          year: "numeric"
-        });
-      }
-
-      function formatTime(timeVal) {
-        const parts = timeVal.split(":");
-        if (parts.length < 2) return timeVal;
-        const hour24 = Number(parts[0]);
-        const minute = parts[1];
-        if (Number.isNaN(hour24)) return timeVal;
-        const period = hour24 >= 12 ? "PM" : "AM";
-        const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
-        return hour12 + ":" + minute + " " + period;
-      }
-
-      function buildSummaryData() {
-        const dayStr = datePlan.customDate
-          ? formatCustomDate(datePlan.customDate)
-          : datePlan.dayChip;
-        const timeStr = datePlan.time ? formatTime(datePlan.time) : "";
-
-        let when = "TBD";
-        if (dayStr && timeStr) {
-          when = dayStr + " at " + timeStr;
-        } else if (dayStr) {
-          when = dayStr + " (time TBD)";
-        } else if (timeStr) {
-          when = "Day TBD at " + timeStr;
-        }
-
-        return {
-          movie: datePlan.movie || "TBD",
-          when: when,
-          where: datePlan.place || "TBD",
-          contact: datePlan.contact || "TBD"
-        };
-      }
-
-      function renderSummary() {
-        const data = buildSummaryData();
-        document.getElementById("summary-movie").textContent = data.movie;
-        document.getElementById("summary-when").textContent = data.when;
-        document.getElementById("summary-where").textContent = data.where;
-        document.getElementById("summary-contact").textContent = data.contact;
-      }
-
-      // Copy summary to clipboard with iOS/file:// fallback
-      const copyBtn = document.getElementById("copy-summary-btn");
-      let copyResetTimer = null;
-
-      function fallbackCopyText(text) {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.top = "-9999px";
-        textarea.style.left = "-9999px";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-
-        const selection = document.getSelection();
-        const prevRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
-
-        textarea.focus();
-        textarea.select();
-        textarea.setSelectionRange(0, text.length);
-
-        let success = false;
-        try {
-          success = document.execCommand("copy");
-        } catch (err) {
-          success = false;
-        }
-
-        document.body.removeChild(textarea);
-        if (prevRange && selection) {
-          selection.removeAllRanges();
-          selection.addRange(prevRange);
-        }
-        return success;
-      }
-
-      async function copySummary() {
-        const data = buildSummaryData();
-        const text = [
-          "It's a date! 💖",
-          "Movie: " + data.movie,
-          "When: " + data.when,
-          "Where: " + data.where,
-          "Contact: " + data.contact
-        ].join("\n");
-
-        let copied = false;
+    // Копирование с запасом для Safari
+    async function copyToClipboard(text) {
+      try {
         if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(text);
-            copied = true;
-          } catch (err) {
-            copied = fallbackCopyText(text);
-          }
-        } else {
-          copied = fallbackCopyText(text);
+          await navigator.clipboard.writeText(text);
+          return true;
         }
+      } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
 
-        if (copyResetTimer) clearTimeout(copyResetTimer);
-        if (copied) {
-          copyBtn.classList.add("copied");
-          copyBtn.textContent = "Copied! 💖";
-        } else {
-          copyBtn.classList.remove("copied");
-          copyBtn.textContent = "Couldn't copy — please screenshot 😊";
-        }
-
-        copyResetTimer = setTimeout(() => {
-          copyBtn.classList.remove("copied");
-          copyBtn.textContent = "Copy summary";
-        }, 2400);
+    // =========================================================
+    // ЭКРАН 1: ОТКРЫТИЕ КОНВЕРТА
+    // =========================================================
+    let envelopeOpened = false;
+    function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      $("env-hint").textContent = CONFIG.envelopeOpeningText;
+      $("envelope").classList.add("opening");
+      setTimeout(() => {
+        showScreen("screen-2");
+      }, 1150);
+    }
+    $("envelope").addEventListener("click", openEnvelope);
+    $("envelope").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
       }
+    });
 
-      copyBtn.addEventListener("click", copySummary);
+    // =========================================================
+    // ЭКРАН 2 -> ЭКРАН 3
+    // =========================================================
+    $("btn-to-picker").addEventListener("click", () => {
+      showScreen("screen-3");
+      // Центрируем выбранные элементы после показа экрана
+      requestAnimationFrame(() => {
+        syncWheelPosition($("wheel-date"), CONFIG.dates.indexOf(selectedDate));
+        syncWheelPosition($("wheel-time"), CONFIG.times.indexOf(selectedTime));
+      });
+    });
 
-      // Screen 6: Pure JS + HTML5 Canvas Confetti
-      const canvas = document.getElementById("confetti-canvas");
+    // =========================================================
+    // БАРАБАНЫ СО SCROLL-SNAP
+    // =========================================================
+    const ITEM_HEIGHT = 44;
+
+    function buildWheel(el, items, initialValue, onChange) {
+      el.innerHTML = "";
+      items.forEach((value, idx) => {
+        const div = document.createElement("div");
+        div.className = "wheel-item" + (value === initialValue ? " selected" : "");
+        div.textContent = value;
+        div.addEventListener("click", () => {
+          el.scrollTo({ top: idx * ITEM_HEIGHT, behavior: "smooth" });
+        });
+        el.appendChild(div);
+      });
+
+      let rafId = null;
+      const updateSelected = () => {
+        const index = Math.max(0, Math.min(items.length - 1, Math.round(el.scrollTop / ITEM_HEIGHT)));
+        Array.from(el.children).forEach((child, i) => {
+          child.classList.toggle("selected", i === index);
+        });
+        onChange(items[index]);
+      };
+
+      el.addEventListener("scroll", () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(updateSelected);
+      }, { passive: true });
+    }
+
+    function syncWheelPosition(el, index) {
+      if (index < 0) return;
+      el.scrollTop = index * ITEM_HEIGHT;
+      Array.from(el.children).forEach((child, i) => {
+        child.classList.toggle("selected", i === index);
+      });
+    }
+
+    buildWheel($("wheel-date"), CONFIG.dates, selectedDate, (v) => (selectedDate = v));
+    buildWheel($("wheel-time"), CONFIG.times, selectedTime, (v) => (selectedTime = v));
+
+    // =========================================================
+    // ЭКРАН 3 -> ЭКРАН 4
+    // =========================================================
+    $("btn-done").addEventListener("click", () => {
+      $("final-badge").textContent = CONFIG.getBadgeText(selectedDate, selectedTime);
+      showScreen("screen-4");
+    });
+
+    // =========================================================
+    // ЭКРАН 4: ПОДЕЛИТЬСЯ И СКОПИРОВАТЬ
+    // =========================================================
+    $("btn-copy").addEventListener("click", async () => {
+      const text = CONFIG.getCopyText(selectedDate, selectedTime);
+      const ok = await copyToClipboard(text);
+      showToast(ok ? "Ответ скопирован" : "Не удалось скопировать");
+    });
+
+    $("btn-share").addEventListener("click", async () => {
+      const text = CONFIG.getCopyText(selectedDate, selectedTime);
+      if (navigator.share) {
+        try {
+          await navigator.share({ text });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      const ok = await copyToClipboard(text);
+      showToast(ok ? "Скопировано для отправки" : "Не удалось поделиться");
+    });
+
+    // =========================================================
+    // ЛЁГКИЙ СНЕГОПАД И ЗВЁЗДЫ НА CANVAS
+    // =========================================================
+    (function initSnow() {
+      const canvas = $("snow-canvas");
       const ctx = canvas.getContext("2d");
-      let confettiPieces = [];
-      let confettiRunning = false;
-      let confettiRaf = null;
-      let waveTimer = null;
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+      let stars = [];
 
-      const palette = [
-        "#ff5c8a",
-        "#ff85a1",
-        "#ffb3c6",
-        "#ffd166",
-        "#ff9f1c",
-        "#9b5de5",
-        "#72efdd",
-        "#a8dadc",
-        "#f15bb5",
-        "#ffffff"
-      ];
-
-      function resizeCanvas() {
+      function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        canvas.style.width = w + "px";
-        canvas.style.height = h + "px";
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const flakeCount = Math.min(55, Math.floor((width * height) / 14000));
+        flakes = Array.from({ length: flakeCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 0.8,
+          vy: Math.random() * 0.65 + 0.3,
+          vx: Math.random() * 0.4 - 0.2,
+          a: Math.random() * 0.55 + 0.25
+        }));
+
+        const starCount = Math.min(40, Math.floor((width * height) / 18000));
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height * 0.72,
+          r: Math.random() * 1.2 + 0.3,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.015 + 0.006
+        }));
       }
 
-      window.addEventListener("resize", resizeCanvas);
-      resizeCanvas();
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
 
-      function createPiece(originX, originY, burst) {
-        const angle = burst
-          ? (-Math.PI / 2) + (Math.random() - 0.5) * 1.4
-          : Math.PI / 2;
-        const speed = burst
-          ? 7 + Math.random() * 10
-          : 2.2 + Math.random() * 2.6;
-
-        const shapes = ["rect", "circle", "ribbon"];
-        const shape = shapes[Math.floor(Math.random() * shapes.length)];
-
-        return {
-          x: originX,
-          y: originY,
-          vx: Math.cos(angle) * speed + (burst ? (Math.random() - 0.5) * 2.5 : (Math.random() - 0.5) * 1.2),
-          vy: Math.sin(angle) * speed,
-          size: 6 + Math.random() * 7,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          shape: shape,
-          rotation: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.2,
-          wobble: Math.random() * Math.PI * 2,
-          wobbleSpeed: 0.04 + Math.random() * 0.07,
-          gravity: burst ? 0.22 + Math.random() * 0.08 : 0.05,
-          drag: burst ? 0.985 : 0.996,
-          opacity: 1
-        };
-      }
-
-      function spawnBurst() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        for (let i = 0; i < 65; i++) {
-          confettiPieces.push(createPiece(w * 0.2, h * 0.65, true));
-          confettiPieces.push(createPiece(w * 0.8, h * 0.65, true));
-        }
-        for (let i = 0; i < 55; i++) {
-          confettiPieces.push(createPiece(Math.random() * w, -20 - Math.random() * 140, false));
-        }
-      }
-
-      function drawConfetti() {
-        if (!confettiRunning) return;
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        ctx.clearRect(0, 0, w, h);
-
-        for (let i = confettiPieces.length - 1; i >= 0; i--) {
-          const p = confettiPieces[i];
-          p.wobble += p.wobbleSpeed;
-          p.vx *= p.drag;
-          p.vy = p.vy * p.drag + p.gravity;
-          p.x += p.vx + Math.sin(p.wobble) * 0.9;
-          p.y += p.vy;
-          p.rotation += p.rotSpeed;
-
-          if (p.y > h * 0.88) {
-            p.opacity -= 0.02;
-          }
-
-          if (p.y > h + 40 || p.opacity <= 0) {
-            confettiPieces.splice(i, 1);
-            continue;
-          }
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rotation);
-          ctx.globalAlpha = Math.max(0, p.opacity);
-          ctx.fillStyle = p.color;
-
-          if (p.shape === "circle") {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (p.shape === "ribbon") {
-            ctx.fillRect(-p.size * 0.65, -p.size * 0.22, p.size * 1.3, p.size * 0.44);
-          } else {
-            ctx.fillRect(-p.size * 0.45, -p.size * 0.45, p.size * 0.9, p.size * 0.9);
-          }
-
-          ctx.restore();
+        // Мерцающие звёзды
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const alpha = 0.25 + (Math.sin(s.phase) + 1) * 0.28;
+          ctx.fillStyle = `rgba(246, 239, 226, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        confettiRaf = requestAnimationFrame(drawConfetti);
+        // Снежинки
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.012) * 0.18;
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 6) f.x = -6;
+          if (f.x < -6) f.x = width + 6;
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(tick);
       }
 
-      function startConfetti() {
-        resizeCanvas();
-        confettiPieces = [];
-        confettiRunning = true;
-        spawnBurst();
-
-        if (confettiRaf) cancelAnimationFrame(confettiRaf);
-        drawConfetti();
-
-        let extraWaves = 0;
-        if (waveTimer) clearInterval(waveTimer);
-        waveTimer = setInterval(() => {
-          extraWaves += 1;
-          const w = window.innerWidth;
-          for (let i = 0; i < 24; i++) {
-            confettiPieces.push(createPiece(Math.random() * w, -16 - Math.random() * 60, false));
-          }
-          if (extraWaves >= 6) {
-            clearInterval(waveTimer);
-            waveTimer = null;
-          }
-        }, 1200);
-      }
+      resize();
+      tick();
+      window.addEventListener("resize", resize);
     })();
   </script>
 </body>
